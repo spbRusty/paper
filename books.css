@@ -75,3 +75,32 @@
 .book-content{padding:22px 14px}
 .book-toolbar span{max-width:42vw}
 }
+
+
+/* Улучшенная читаемость и навигация в обеих темах */
+:root{--book-accent:#526d1d;--book-accent-soft:#e8efd9;--book-control:#f1f0e9}
+:root[data-theme="dark"]{--book-accent:#c5e58a;--book-accent-soft:#303c29;--book-control:#30362f}
+.book-name small,.book-toolbar,.book-part-label,.chapter-kicker{color:var(--muted)}
+.chapter-search{background:var(--white);border-color:var(--line)}
+.chapter-search input{color:var(--ink)}
+.toc-item{color:var(--ink)}
+.toc-item:hover,.toc-item.active{background:var(--book-control);color:var(--ink)}
+.toc-status{color:var(--book-accent);font-weight:800}
+.book-progress .progress-track{background:var(--line)}
+.book-progress .progress-track i{background:var(--book-accent)}
+.book-toolbar button{border-color:var(--line);background:var(--book-control);color:var(--ink)}
+.book-content{background:var(--white);border-color:var(--line);color:var(--ink)}
+.book-chapter .chapter-text{color:var(--ink)}
+.book-chapter .translation-note{color:var(--muted);border-color:var(--line)}
+.chapter-end{margin-top:48px;padding-top:18px;border-top:1px solid var(--line)}
+.chapter-end>span{display:block;margin-bottom:12px;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.next-chapter{position:relative;display:flex;flex-direction:column;gap:5px;width:100%;padding:17px 52px 17px 18px;text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--book-control);color:var(--ink);cursor:pointer;transition:background .18s,border-color .18s}
+.next-chapter:hover{border-color:var(--book-accent);background:var(--book-accent-soft)}
+.next-chapter span{font:9px 'DM Mono',monospace;letter-spacing:.08em;color:var(--book-accent);text-transform:uppercase}
+.next-chapter b{font:700 16px Manrope,sans-serif}
+.next-chapter i{position:absolute;right:18px;top:50%;transform:translateY(-50%);font:24px Manrope;color:var(--book-accent);font-style:normal}
+:root[data-theme="dark"] .book-content{box-shadow:0 8px 30px #0003}
+:root[data-theme="dark"] .toc-item:hover,:root[data-theme="dark"] .toc-item.active{background:#353e32;color:#fff}
+:root[data-theme="dark"] .next-chapter{background:#293128;border-color:#485343}
+:root[data-theme="dark"] .next-chapter:hover{background:#35432d;border-color:#a9ce70}
+@media(max-width:850px){.next-chapter{padding:16px 48px 16px 14px}.next-chapter b{font-size:14px}}
