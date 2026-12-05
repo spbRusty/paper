@@ -47,3 +47,5 @@
 .article-inline-image{margin:22px auto 28px;max-width:760px;text-align:center}
 .article-inline-image img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:8px}
 .article-inline-image figcaption{padding-top:7px;color:var(--muted);font-size:10px;letter-spacing:.08em}
+
+.side a.nav{text-decoration:none}
