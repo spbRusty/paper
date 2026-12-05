@@ -22,7 +22,7 @@ async function loadTranslations(){
 function openChapter(id){
  const ch=chapters.find(x=>x.id===id);if(!ch)return;
  const item=translated.get(id);
- $("#book-content").innerHTML='<article class="book-chapter" id="chapter-'+id+'"><div class="chapter-kicker">'+ch.part.toUpperCase()+' / ГЛАВА '+id+'</div><h2>'+ch.title+'</h2><div class="chapter-text">'+(item||'<p>Перевод этой главы ещё не добавлен.</p>')+'</div></article>';
+ const next=chapters.find(x=>x.id===id+1);\n $("#book-content").innerHTML='<article class="book-chapter" id="chapter-'+id+'"><div class="chapter-kicker">'+ch.part.toUpperCase()+' / ГЛАВА '+id+'</div><h2>'+ch.title+'</h2><div class="chapter-text">'+(item||'<p>Перевод этой главы ещё не добавлен.</p>')+'</div><div class="chapter-end"><span>ГЛАВА '+id+' / 108</span>'+(next?'<button class="next-chapter" type="button" data-next="'+next.id+'"><span>Следующая глава</span><b>'+next.title+'</b><i>→</i></button>':'<button class="next-chapter" type="button" data-next="1"><span>Вернуться к началу</span><b>Глава 1</b><i>↗</i></button>')+'</div></article>';\n $("#book-content .next-chapter").onclick= e=>{openChapter(Number(e.currentTarget.dataset.next));window.scrollTo({top:0,behavior:"smooth"});};
  $("#book-location").textContent='ANXIETY RX / ГЛАВА '+id;
  document.querySelectorAll(".toc-item").forEach(b=>b.classList.toggle("active",Number(b.dataset.id)===id));
  history.replaceState(null,"","#chapter-"+id);
