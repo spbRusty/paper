@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f0eb"><title>Книги — paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./books.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./index.html"><b>p.</b> paper<span>/</span></a><div class="books-top"><a href="./index.html">Журнал</a><span>Книги</span></div></header>
+<main class="book-layout">
+<aside class="book-sidebar">
+  <a class="back-link" href="./index.html">← На главную</a>
+  <div class="book-name"><small>БИБЛИОТЕКА / КНИГИ</small><h1>Anxiety Rx</h1><p>Рассел Кеннеди</p></div>
+  <label class="chapter-search">⌕ <input id="chapter-search" type="search" placeholder="Найти главу"></label>
+  <nav id="book-toc" aria-label="Навигация по главам"></nav>
+  <div class="book-progress"><div><span>Переведено</span><b id="progress-label">0 из 108</b></div><div class="progress-track"><i id="progress-bar"></i></div></div>
+</aside>
+<section class="book-reading">
+  <div class="book-toolbar"><span id="book-location">ANXIETY RX / ОГЛАВЛЕНИЕ</span><button id="font-down" aria-label="Уменьшить шрифт">А−</button><button id="font-up" aria-label="Увеличить шрифт">А+</button></div>
+  <div id="book-content" class="book-content">
+    <div class="book-cover"><small>RUSSELL KENNEDY, MD</small><h2>Anxiety<br><em>Rx</em></h2><p>Перевод на русский язык</p><div class="cover-rule"></div><p class="cover-note">Книга о тревоге, телесной тревожной реакции и восстановлении связи с собой.</p></div>
+    <div class="book-intro"><h2>О книге</h2><p>Текст разбит по авторской структуре: три части по 36 глав — «Осознание ума», «Осознание тела» и «Осознание себя».</p><p>Выберите главу в оглавлении слева. Навигация закреплена при прокрутке, как панель закладок в PDF.</p></div>
+  </div>
+</section>
+</main>
+<script src="./books.js"></script>
+</body></html>
