@@ -1,0 +1,98 @@
+name: Build Russian Kindle EPUB
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "books/translations.json"
+      - ".github/workflows/build-kindle-epub.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build EPUB
+        run: |
+          python - <<'PY'
+          import json, os, re, zipfile
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from xml.sax.saxutils import escape, quoteattr
+
+          data = json.loads(Path("books/translations.json").read_text(encoding="utf-8"))
+          chapters = sorted(data["chapters"].values(), key=lambda x: x["id"])
+          ids = [c["id"] for c in chapters]
+          if ids != list(range(1, 110)):
+              raise SystemExit(f"Expected chapters 1..109, got {ids}")
+
+          class XHTML(HTMLParser):
+              void = {"br", "hr", "img", "meta", "link"}
+              def __init__(self):
+                  super().__init__(convert_charrefs=False)
+                  self.out = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = "".join(" " + k + "=" + quoteattr(v or "") for k, v in attrs)
+                  self.out.append("<" + tag + attrs + (" />" if tag in self.void else ">"))
+              def handle_startendtag(self, tag, attrs):
+                  self.handle_starttag(tag, attrs)
+              def handle_endtag(self, tag):
+                  if tag not in self.void: self.out.append("</" + tag + ">")
+              def handle_data(self, value):
+                  self.out.append(escape(value))
+              def handle_entityref(self, name):
+                  self.out.append("&" + name + ";")
+              def handle_charref(self, name):
+                  self.out.append("&#" + name + ";")
+
+          def clean(fragment):
+              parser = XHTML()
+              parser.feed(fragment or "")
+              parser.close()
+              return "".join(parser.out)
+
+          author = data.get("author", "Russell Kennedy")
+          book_title = "Anxiety Rx — русский перевод"
+          css = "body{font-family:serif;line-height:1.55;margin:5%;}h1{text-align:center;font-size:1.6em;margin:2em 0 1.4em;}h2{font-size:1.35em;}h3{font-size:1.15em;}p{text-indent:1.2em;margin:.55em 0;text-align:justify;}p:first-child{text-indent:0;}ul{padding-left:1.4em;}li{margin:.4em 0;}.titlepage{text-align:center;margin-top:35%;}.titlepage h1{font-size:2em;}"
+          pages = {}
+          for c in chapters:
+              cid = c["id"]
+              pages[f"chapter{cid:03}.xhtml"] = f'''<?xml version="1.0" encoding="utf-8"?>
+          <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><title>{escape(c["title"])}</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body><h1>{escape(c["title"])}</h1>{clean(c.get("translation",""))}</body></html>'''
+
+          nav_items = "".join(f'<li><a href="chapter{c["id"]:03}.xhtml">{escape(c["title"])}</a></li>' for c in chapters)
+          nav = f'''<?xml version="1.0" encoding="utf-8"?>
+          <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="ru"><head><title>Содержание</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body><nav epub:type="toc" id="toc"><h1>Содержание</h1><ol>{nav_items}</ol></nav></body></html>'''
+          titlepage = f'''<?xml version="1.0" encoding="utf-8"?>
+          <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><title>{escape(book_title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body><div class="titlepage"><h1>Anxiety Rx</h1><p>Русский перевод</p><p>{escape(author)}</p></div></body></html>'''
+
+          manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>','<item id="css" href="style.css" media-type="text/css"/>','<item id="titlepage" href="titlepage.xhtml" media-type="application/xhtml+xml"/>']
+          spine = ['<itemref idref="titlepage"/>']
+          for c in chapters:
+              cid=c["id"]; ident=f"c{cid}"
+              manifest.append(f'<item id="{ident}" href="chapter{cid:03}.xhtml" media-type="application/xhtml+xml"/>')
+              spine.append(f'<itemref idref="{ident}"/>')
+          opf = f'''<?xml version="1.0" encoding="utf-8"?>
+          <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="ru"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">urn:uuid:anxiety-rx-russian</dc:identifier><dc:title>{escape(book_title)}</dc:title><dc:creator>{escape(author)}</dc:creator><dc:language>ru</dc:language><meta property="dcterms:modified">2026-12-06T00:00:00Z</meta></metadata><manifest>{''.join(manifest)}</manifest><spine>{''.join(spine)}</spine></package>'''
+
+          output="Anxiety_Rx_Russian.epub"
+          with zipfile.ZipFile(output,"w") as z:
+              z.writestr("mimetype","application/epub+zip",compress_type=zipfile.ZIP_STORED)
+              z.writestr("META-INF/container.xml",'<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>')
+              z.writestr("OEBPS/content.opf",opf)
+              z.writestr("OEBPS/nav.xhtml",nav)
+              z.writestr("OEBPS/titlepage.xhtml",titlepage)
+              z.writestr("OEBPS/style.css",css)
+              for name,content in pages.items(): z.writestr("OEBPS/"+name,content)
+          with zipfile.ZipFile(output) as z:
+              assert z.namelist()[0]=="mimetype"
+              assert len([n for n in z.namelist() if re.fullmatch(r"OEBPS/chapter\d{3}\.xhtml",n)])==109
+          print(f"Built {output}: {os.path.getsize(output)} bytes; 109 chapters")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anxiety-rx-russian-epub
+          path: Anxiety_Rx_Russian.epub
+          if-no-files-found: error
+          retention-days: 14
