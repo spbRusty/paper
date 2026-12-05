@@ -7,7 +7,7 @@
 .book-name h1{font-size:28px;letter-spacing:-1.5px;margin:9px 0 0}.book-name p{font-size:11px;color:var(--muted);margin:4px 0}
 .chapter-search{display:flex;gap:8px;align-items:center;margin:15px 0;padding:9px 12px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
 .chapter-search input{border:0;outline:0;background:transparent;width:100%;font:10px Manrope;color:var(--ink)}
-#book-toc{overflow:auto;min-height:0;padding:0 4px 14px;scrollbar-width:thin}
+.toc-panel{display:flex;flex:1;flex-direction:column;min-height:0}.toc-panel>summary{display:none}#book-toc{flex:1;overflow:auto;min-height:0;padding:0 4px 14px;scrollbar-width:thin}
 .toc-part{font:9px 'DM Mono',monospace;letter-spacing:.08em;color:var(--muted);padding:15px 8px 7px}
 .toc-item{display:flex;align-items:baseline;gap:9px;width:100%;padding:7px 9px;text-align:left;border:0;border-radius:8px;background:none;color:var(--ink);font:10px Manrope;cursor:pointer}
 .toc-item:hover,.toc-item.active{background:var(--white);font-weight:800}.toc-num{font:9px 'DM Mono';color:var(--muted);min-width:20px}.toc-status{margin-left:auto;font-size:9px;color:#8b9d55}
@@ -63,7 +63,7 @@
 .book-cover{min-height:48vh}
 .book-cover h2{font-size:clamp(58px,18vw,92px);margin:35px 0 22px}
 .book-intro{padding:25px 0}
-.book-chapter{padding:12px 0 40px;scroll-margin-top:62px}
+.book-chapter{padding:12px 0 40px;scroll-margin-top:145px}
 .book-chapter h2{font-size:clamp(26px,7vw,36px);letter-spacing:-1.1px;margin:10px 0 24px}
 .book-chapter .chapter-text{font-size:16px;line-height:1.8;overflow-wrap:anywhere}
 .book-chapter .chapter-text p{margin-bottom:1.15em}
