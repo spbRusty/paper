@@ -13,7 +13,7 @@ function renderToc(filter=""){
   if(!rows.length)return "";
   return '<div class="toc-part">'+part+'</div>'+rows.map(x=>'<button class="toc-item" data-id="'+x.id+'"><span class="toc-num">'+x.id+'</span><span>'+x.title+'</span>'+(translated.has(x.id)?'<span class="toc-status">✓</span>':'')+'</button>').join("");
  }).join("");
- nav.querySelectorAll("button").forEach(b=>b.onclick=()=>openChapter(Number(b.dataset.id)));
+ nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{const id=Number(b.dataset.id);openChapter(id);if(matchMedia("(max-width: 850px)").matches){const panel=$("#toc-panel");if(panel)panel.open=false;requestAnimationFrame(()=>document.getElementById("chapter-"+id)?.scrollIntoView({behavior:"smooth",block:"start"}));}});
 }
 function updateProgress(){ $("#progress-label").textContent=translated.size+" из 108"; $("#progress-bar").style.width=(translated.size/108*100)+"%"; }
 async function loadTranslations(){
