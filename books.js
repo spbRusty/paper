@@ -17,7 +17,7 @@ function renderToc(filter=""){
 }
 function updateProgress(){ $("#progress-label").textContent=translated.size+" из 108"; $("#progress-bar").style.width=(translated.size/108*100)+"%"; }
 async function loadTranslations(){
- try{const r=await fetch("./books/translations.json");if(!r.ok)throw new Error("Не удалось загрузить переводы");const data=await r.json();for(const ch of data.chapters||[])translated.set(ch.id,ch.translation);renderToc($("#chapter-search").value);updateProgress();const id=Number(location.hash.match(/chapter-(\d+)/)?.[1]);if(id)openChapter(id);}catch(e){console.error(e)}
+ try{const r=await fetch("./books/translations.json");if(!r.ok)throw new Error("Не удалось загрузить переводы");const data=await r.json();const list=Array.isArray(data.chapters)?data.chapters:Object.values(data.chapters||{});for(const ch of list){if(ch&&ch.id!=null)translated.set(Number(ch.id),ch.translation);}renderToc($("#chapter-search").value);updateProgress();const id=Number(location.hash.match(/chapter-(\d+)/)?.[1]);if(id)openChapter(id);}catch(e){console.error(e)}
 }
 function openChapter(id){
  const ch=chapters.find(x=>x.id===id);if(!ch)return;
@@ -36,7 +36,6 @@ if(initial)openChapter(initial);
 updateProgress();
 loadTranslations();
 
-/* Theme + better font controls */
 const THEME_KEY = 'paper-theme';
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
