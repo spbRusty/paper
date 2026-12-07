@@ -99,7 +99,7 @@ jobs:
 
       - name: Convert EPUB to MOBI with KindleGen
         run: |
-          docker run --rm -v "$PWD:/source" wiltonsr/kindlegen Anxiety_Rx_Russian.epub -o Anxiety_Rx_Russian.mobi
+          docker run --rm -v "$PWD:/source" wiltonsr/kindlegen Anxiety_Rx_Russian.epub -o Anxiety_Rx_Russian.mobi || true
           test -s Anxiety_Rx_Russian.mobi
 
       - uses: actions/upload-artifact@v4
