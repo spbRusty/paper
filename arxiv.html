@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f3ec"><title>arXiv — paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<style>
+.arxiv-list{display:grid;gap:14px}.arxiv-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px}.arxiv-card h3{font-size:23px;line-height:1.25;letter-spacing:-.7px;margin:13px 0}.arxiv-card p{font-size:13px;line-height:1.75;color:var(--muted);max-width:900px}.arxiv-meta{font:9px 'DM Mono',monospace;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}.arxiv-link{display:inline-block;margin-top:10px;color:var(--accent);font-size:11px;font-weight:800;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:4px}.arxiv-authors{font-size:11px;color:var(--muted)}
+@media(max-width:720px){.arxiv-card{padding:18px}.arxiv-card h3{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./index.html"><b>p.</b> paper<span>/</span></a><div class="actions"><button id="theme-toggle" class="round theme-toggle" aria-label="Включить тёмную тему" title="Тёмная тема">☾</button></div></header>
+<main class="layout">
+<aside><div class="side">
+<small>НАВИГАЦИЯ</small><a class="nav" href="./index.html">▦ Все материалы</a><hr>
+<small>БИБЛИОТЕКА</small><a class="nav" href="./books.html">▤ Книги</a><a class="nav active" href="./arxiv.html">↗ arXiv</a>
+</div><div class="note"><strong>✳</strong><h3>Научные публикации и исследования.</h3><small>ARXIV · PAPERS</small></div><small class="copyright">© PAPER 2026</small></aside>
+<section class="content">
+<div class="section-head"><div><small>БИБЛИОТЕКА / НАУЧНЫЕ ПУБЛИКАЦИИ</small><h2>arXiv ↗</h2></div></div>
+<div class="arxiv-list">
+<article class="arxiv-card">
+<div class="arxiv-meta">arXiv:2612.05657 · 3 декабря 2026 · Искусственный интеллект</div>
+<h3>HarnessTax: Насколько важна программная оболочка для ИИ-агентов программирования?</h3>
+<div class="arxiv-authors">Melissa Z. Pan, Shuo Yang, Negar Arabzadeh, Wei-Lin Chiang, Ion Stoica, Matei Zaharia</div>
+<p>Исследование посвящено тому, как программная оболочка (harness), в которой работает ИИ-модель, влияет на стоимость и успешность выполнения задач программирования. Авторы сравнивают восемь моделей в трёх популярных средах — Claude Code, Codex и Pi — на четырёх тестовых наборах.</p>
+<p>Главный вывод: при использовании одной и той же модели оболочка обычно незначительно меняет вероятность успешного решения, но может существенно влиять на стоимость. Дополнительные расходы часто связаны с системными инструкциями, описаниями инструментов и накопленным контекстом, которые повторно передаются модели при каждом запросе. В отдельных экспериментах более простая конфигурация Pi показывала сопоставимые результаты при меньших затратах.</p>
+<a class="arxiv-link" href="https://arxiv.org/abs/2612.05657" target="_blank" rel="noopener noreferrer">Открыть оригинал на arXiv ↗</a>
+</article>
+</div>
+<footer><span>PAPER — КОЛЛЕКЦИЯ НАУЧНЫХ ПУБЛИКАЦИЙ</span><span>1 СТАТЬЯ</span></footer>
+</section></main>
+<script>
+const THEME_KEY='paper_theme';function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem(THEME_KEY,theme);const dark=theme==='dark';document.querySelector('#theme-toggle').textContent=dark?'☀':'☾';document.querySelector('#theme-toggle').title=dark?'Светлая тема':'Тёмная тема';document.querySelector('meta[name="theme-color"]').content=dark?'#161815':'#f6f3ec'}
+setTheme(localStorage.getItem(THEME_KEY)||'light');document.querySelector('#theme-toggle').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+</script>
+</body></html>
