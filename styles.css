@@ -79,3 +79,59 @@ small,footer,#sort,.card-topic,.number,.tag,.draft,.reader-meta{
 :root[data-theme="dark"] .note{background:#303030}
 :root[data-theme="dark"] .tag{background:#363636;color:#ddd}
 :root[data-theme="dark"] .reader-source{color:#eee;border-color:#888}
+
+
+/* Shared visual system: every section and control uses the same surfaces */
+:root{--panel:#fff;--panel-soft:#efefed;--control-bg:#fff;--control-ink:var(--ink)}
+:root[data-theme="dark"]{--panel:#242424;--panel-soft:#303030;--control-bg:#202020;--control-ink:#ededed}
+body{font-family:Manrope,Arial,sans-serif}
+.side,.card,.arxiv-card,.book-content,.toc-panel,.editor,.reader{
+  background:var(--panel)!important;color:var(--ink);border:1px solid var(--line);
+}
+.note,.hint,.toc-item.active,.next-chapter{background:var(--panel-soft);color:var(--ink)}
+input,textarea,select,.search,.chapter-search{
+  color:var(--control-ink);
+}
+.editor input,.editor textarea,.editor select,.chapter-search,.book-toolbar button{
+  background:var(--control-bg);border-color:var(--line);color:var(--control-ink);
+}
+.editor input::placeholder,.editor textarea::placeholder,.chapter-search input::placeholder{color:var(--muted)}
+.dark,.topbar .dark,.form-actions .dark{
+  background:var(--panel-soft);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:10px 14px;font:600 12px Manrope,Arial,sans-serif;
+}
+.dark:hover{border-color:var(--accent);background:var(--accent-soft)}
+.nav{font-family:Manrope,Arial,sans-serif}
+.nav:hover,.nav.active{background:var(--panel-soft);color:var(--ink)}
+.card,.arxiv-card,.book-content{border-radius:12px;box-shadow:none}
+.card:hover,.arxiv-card:hover{box-shadow:0 6px 18px #0000000d}
+.card h3,.arxiv-card h3{font:700 18px/1.35 Manrope,Arial,sans-serif;letter-spacing:-.25px}
+.card p,.arxiv-card p{font:400 12px/1.6 Manrope,Arial,sans-serif;color:var(--muted)}
+.arxiv-meta,.arxiv-authors,.book-name small,.chapter-kicker,.book-toolbar,
+.toc-part,.toc-num,.reader-meta{font-family:Manrope,Arial,sans-serif;letter-spacing:0}
+.arxiv-meta,.arxiv-authors{font-size:10px;color:var(--muted)}
+.arxiv-link,.reader-source{color:var(--ink);border-color:var(--line)}
+.book-content{border-radius:12px}
+.book-cover h2{font-family:Manrope,Arial,sans-serif}
+.book-chapter .chapter-text{color:var(--ink)}
+:root[data-theme="dark"] .side,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .arxiv-card,
+:root[data-theme="dark"] .book-content,
+:root[data-theme="dark"] .toc-panel,
+:root[data-theme="dark"] .editor,
+:root[data-theme="dark"] .reader{background:var(--panel)!important;color:var(--ink)}
+:root[data-theme="dark"] .note,
+:root[data-theme="dark"] .hint,
+:root[data-theme="dark"] .toc-item.active,
+:root[data-theme="dark"] .next-chapter{background:var(--panel-soft);color:var(--ink)}
+:root[data-theme="dark"] .editor input,
+:root[data-theme="dark"] .editor textarea,
+:root[data-theme="dark"] .editor select,
+:root[data-theme="dark"] .chapter-search,
+:root[data-theme="dark"] .book-toolbar button{background:var(--control-bg);color:var(--control-ink);border-color:var(--line)}
+:root[data-theme="dark"] .dark,
+:root[data-theme="dark"] .topbar .dark,
+:root[data-theme="dark"] .form-actions .dark{background:var(--panel-soft);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .card p,
+:root[data-theme="dark"] .arxiv-card p{color:var(--muted)}
