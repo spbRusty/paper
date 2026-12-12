@@ -36,7 +36,7 @@ if(initial)openChapter(initial);
 updateProgress();
 loadTranslations();
 
-const THEME_KEY = 'paper-theme';
+const THEME_KEY = 'paper_theme';
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem(THEME_KEY, theme);
