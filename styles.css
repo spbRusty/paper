@@ -51,3 +51,31 @@
 .side a.nav{text-decoration:none}
 
 
+
+
+/* Consistent typography and card geometry */
+body,.nav,.dark,.search input,.tools button,.editor input,.editor textarea,.editor select,.editor label,.form-actions button,.reader-body,.reader h1,.reader-body h2,.reader-body h3,.reader-excerpt,.reader-source,.card-topic,.number,.tag,.draft,small,footer,#sort{
+  font-family:Manrope,Arial,sans-serif;
+}
+small,footer,#sort,.card-topic,.number,.tag,.draft,.reader-meta{
+  font-size:10px;letter-spacing:0;color:var(--muted);
+}
+.nav,.dark,.tools button,.editor label,.form-actions button{font-size:12px}
+.brand{font-size:19px}
+.section-head h2,.editor h2{font-size:22px;letter-spacing:-.4px}
+.card h3,.feature h3{font-size:18px;line-height:1.35;letter-spacing:-.25px;margin:22px 0 9px}
+.card p{font-size:12px;line-height:1.55}
+.card{min-height:230px;border-radius:12px;padding:18px;box-shadow:none}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px #0000000d}
+.tag{font-size:10px;padding:4px 7px;border-radius:5px;background:#f0f0ee;color:#666}
+.note{background:#ededeb}
+.note h3{font-size:13px}
+.reader h1{font-size:30px;line-height:1.2;letter-spacing:-.5px}
+.reader-excerpt{font-size:14px;line-height:1.6}
+.reader-body{font-size:14px;line-height:1.75}
+.reader-body h2{font-size:20px}
+.reader-body blockquote{border-color:#aaa}
+.reader-source{color:var(--ink);border-color:#aaa}
+:root[data-theme="dark"] .note{background:#303030}
+:root[data-theme="dark"] .tag{background:#363636;color:#ddd}
+:root[data-theme="dark"] .reader-source{color:#eee;border-color:#888}
